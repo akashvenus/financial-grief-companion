@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@config '../tailwind.config.js';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-body;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(74,103,65,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(192,69,42,0.04) 0%, transparent 60%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-sage text-paper;
+  }
+
+  ::-webkit-scrollbar       { width: 6px; }
+  ::-webkit-scrollbar-track  { @apply bg-cream; }
+  ::-webkit-scrollbar-thumb  { @apply bg-mist rounded-full; }
+}
+
+@layer components {
+  .card {
+    @apply bg-white/70 backdrop-blur-sm border border-cream rounded-2xl shadow-sm;
+  }
+
+  .badge-critical {
+    @apply bg-rust/10 text-rust border border-rust/20 text-xs font-mono font-medium px-2.5 py-1 rounded-full uppercase tracking-wider;
+  }
+  .badge-high {
+    @apply bg-amber/10 text-amber border border-amber/20 text-xs font-mono font-medium px-2.5 py-1 rounded-full uppercase tracking-wider;
+  }
+  .badge-medium {
+    @apply bg-slate/10 text-slate border border-slate/20 text-xs font-mono font-medium px-2.5 py-1 rounded-full uppercase tracking-wider;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-paper font-body font-medium px-6 py-3 rounded-xl
+           hover:bg-slate transition-all duration-200 disabled:opacity-40
+           disabled:cursor-not-allowed active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply border border-ink/20 text-ink font-body font-medium px-6 py-3 rounded-xl
+           hover:bg-ink/5 transition-all duration-200 active:scale-95;
+  }
+
+  .section-label {
+    @apply text-xs font-mono font-medium text-mist uppercase tracking-widest;
+  }
+}

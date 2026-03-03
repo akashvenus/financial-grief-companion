@@ -1,0 +1,13 @@
+echo "# Python
+__pycache__/
+*.py[cod]
+.env
+venv/
+pyenv/
+*.json
+
+# Node
+node_modules/
+dist/
+.DS_Store
+Thumbs.db" > .gitignore
